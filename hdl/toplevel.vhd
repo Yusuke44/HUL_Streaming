@@ -57,17 +57,17 @@ entity toplevel is
     MIKUMARI_TXN             : out std_logic;
 
 -- EEPROM ---------------------------------------------------------------
-    EEP_CS              : out std_logic_vector(2 downto 1);
-    EEP_SK              : out std_logic_vector(2 downto 1);
-    EEP_DI              : out std_logic_vector(2 downto 1);
-    EEP_DO              : in std_logic_vector(2 downto 1);
+    EEP_CS              : out std_logic;
+    EEP_SK              : out std_logic;
+    EEP_DI              : out std_logic;
+    EEP_DO              : in std_logic;
 
 -- NIM-IO ---------------------------------------------------------------
     NIM_IN              : in std_logic_vector(2 downto 1);
     NIM_OUT             : out std_logic_vector(2 downto 1);
 
 -- JItter cleaner -------------------------------------------------------
-    CDCE_PDB            : out std_logic;
+--    CDCE_PDB            : out std_logic;
 --    CDCE_LOCK           : in std_logic;
 --    CDCE_SCLK           : out std_logic;
 --    CDCE_SO             : in std_logic;
@@ -1072,7 +1072,7 @@ architecture Behavioral of toplevel is
       );
 
   -- C6C -------------------------------------------------------------------------------
-  CDCE_PDB  <= '0';
+--  CDCE_PDB  <= '0';
 --  u_C6C_Inst : entity mylib.CDCE62002Controller
 --    generic map(
 --      kSysClkFreq         => 125_000_000
@@ -1220,10 +1220,10 @@ architecture Behavioral of toplevel is
         EXT_RBCP_PORT     => X"0000", --: RBCP port #[15:0]
         PHY_ADDR          => "00000", --: PHY-device MIF address[4:0]
         -- EEPROM
-        EEPROM_CS         => EEP_CS(i+1), --: Chip select
-        EEPROM_SK         => EEP_SK(i+1), --: Serial data clock
-        EEPROM_DI         => EEP_DI(i+1), --: Serial write data
-        EEPROM_DO         => EEP_DO(i+1), --: Serial read data
+        EEPROM_CS         => EEP_CS, --: Chip select
+        EEPROM_SK         => EEP_SK, --: Serial data clock
+        EEPROM_DI         => EEP_DI, --: Serial write data
+        EEPROM_DO         => EEP_DO, --: Serial read data
         --    user data, intialial values are stored in the EEPROM, 0xFFFF_FC3C-3F
         USR_REG_X3C       => open, --: Stored at 0xFFFF_FF3C
         USR_REG_X3D       => open, --: Stored at 0xFFFF_FF3D
